@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_contract_renew_wizard_form" model="ir.ui.view">
+        <field name="name">it.contract.renew.wizard.form</field>
+        <field name="model">it.contract.renew.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renouveler le contrat">
+                <group>
+                    <field name="contract_id" readonly="1"/>
+                    <field name="current_date_end" readonly="1"/>
+                </group>
+                <group>
+                    <field name="duration_months"/>
+                    <field name="new_date_end"/>
+                    <field name="new_amount"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Renouveler"
+                            class="oe_highlight"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

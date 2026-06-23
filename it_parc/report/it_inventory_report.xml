@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_it_inventory">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Rapport d'inventaire du parc informatique</h2>
+                    <p class="text-center text-muted">
+                        Édité le <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                        — <span t-esc="len(docs)"/> équipement(s)
+                    </p>
+                    <table class="table table-sm table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th>Réf.</th><th>Désignation</th><th>Catégorie</th>
+                                <th>N° série</th><th>Employé</th><th>Département</th>
+                                <th>État</th><th class="text-end">Valeur</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="doc">
+                                <td><span t-field="doc.code"/></td>
+                                <td><span t-field="doc.name"/></td>
+                                <td><span t-field="doc.category_id"/></td>
+                                <td><span t-field="doc.serial_number"/></td>
+                                <td><span t-field="doc.employee_id"/></td>
+                                <td><span t-field="doc.department_id"/></td>
+                                <td><span t-field="doc.state"/></td>
+                                <td class="text-end">
+                                    <span t-field="doc.purchase_value"
+                                          t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7" class="text-end"><strong>Valeur totale</strong></td>
+                                <td class="text-end">
+                                    <strong>
+                                        <span t-esc="sum(docs.mapped('purchase_value'))"
+                                              t-options="{'widget': 'monetary', 'display_currency': docs[:1].currency_id}"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

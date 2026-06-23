@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_intervention_form" model="ir.ui.view">
+        <field name="name">it.intervention.form</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <form string="Intervention">
+                <header>
+                    <button name="action_start" type="object" string="Démarrer"
+                            class="oe_highlight" invisible="state != 'planned'"/>
+                    <button name="action_done" type="object" string="Clôturer"
+                            class="oe_highlight" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="equipment_id"/>
+                            <field name="intervention_type"/>
+                            <field name="technician_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="cost"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rapport d'intervention" name="report">
+                            <field name="report" placeholder="Détail des opérations réalisées, pièces remplacées, diagnostic..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_it_intervention_list" model="ir.ui.view">
+        <field name="name">it.intervention.list</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <list string="Interventions"
+                  decoration-success="state == 'done'"
+                  decoration-info="state == 'planned'">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="intervention_type"/>
+                <field name="technician_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="duration" widget="float_time" sum="Durée totale"/>
+                <field name="cost" sum="Coût total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_it_intervention_calendar" model="ir.ui.view">
+        <field name="name">it.intervention.calendar</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <calendar string="Interventions planifiées" date_start="date_start"
+                      date_stop="date_end" color="technician_id" mode="month">
+                <field name="equipment_id"/>
+                <field name="technician_id"/>
+                <field name="intervention_type"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_it_intervention_pivot" model="ir.ui.view">
+        <field name="name">it.intervention.pivot</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des interventions">
+                <field name="equipment_id" type="row"/>
+                <field name="date_start" interval="month" type="col"/>
+                <field name="cost" type="measure"/>
+                <field name="duration" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_it_intervention_graph" model="ir.ui.view">
+        <field name="name">it.intervention.graph</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <graph string="Coûts d'intervention" type="bar">
+                <field name="date_start" interval="month"/>
+                <field name="intervention_type"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_it_intervention_search" model="ir.ui.view">
+        <field name="name">it.intervention.search</field>
+        <field name="model">it.intervention</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="technician_id"/>
+                <filter name="corrective" string="Correctives" domain="[('intervention_type', '=', 'corrective')]"/>
+                <filter name="preventive" string="Préventives" domain="[('intervention_type', '=', 'preventive')]"/>
+                <separator/>
+                <filter name="planned" string="Planifiées" domain="[('state', '=', 'planned')]"/>
+                <filter name="done" string="Terminées" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter name="group_equipment" string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_technician" string="Technicien" context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'intervention_type'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_it_intervention" model="ir.actions.act_window">
+        <field name="name">Interventions</field>
+        <field name="res_model">it.intervention</field>
+        <field name="view_mode">list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_it_intervention_search"/>
+    </record>
+
+</odoo>

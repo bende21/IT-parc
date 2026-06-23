@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="it_parc.Dashboard">
+        <div class="o_it_parc_dashboard p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">
+                    <i class="fa fa-desktop me-2"/>Parc informatique — Tableau de bord
+                </h2>
+                <button class="btn btn-primary" t-on-click="refresh">
+                    <i class="fa fa-refresh me-1"/>Actualiser
+                </button>
+            </div>
+
+            <div t-if="state.loading" class="text-center p-5">
+                <i class="fa fa-spinner fa-spin fa-2x text-muted"/>
+                <p class="text-muted mt-2">Chargement des indicateurs...</p>
+            </div>
+
+            <div t-else="" t-if="state.data">
+                <!-- ===== KPIs ===== -->
+                <div class="row g-3">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_blue" t-on-click="() => this.openEquipments([])">
+                            <div class="o_it_kpi_value" t-esc="formatNumber(state.data.kpis.total)"/>
+                            <div class="o_it_kpi_label">Équipements au total</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_green"
+                             t-on-click="() => this.openEquipments([['state','=','assigned']])">
+                            <div class="o_it_kpi_value" t-esc="formatNumber(state.data.kpis.assigned)"/>
+                            <div class="o_it_kpi_label">Équipements affectés</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_orange"
+                             t-on-click="() => this.openEquipments([['state','=','maintenance']])">
+                            <div class="o_it_kpi_value" t-esc="formatNumber(state.data.kpis.in_maintenance)"/>
+                            <div class="o_it_kpi_label">En maintenance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_purple">
+                            <div class="o_it_kpi_value">
+                                <t t-esc="state.data.kpis.immobilization_rate"/>%
+                            </div>
+                            <div class="o_it_kpi_label">Taux d'immobilisation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_dark">
+                            <div class="o_it_kpi_value">
+                                <t t-esc="formatNumber(state.data.kpis.tco)"/>
+                                <small t-esc="state.data.currency"/>
+                            </div>
+                            <div class="o_it_kpi_label">Coût total de possession</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_red">
+                            <div class="o_it_kpi_value" t-esc="formatNumber(state.data.kpis.contracts_expiring)"/>
+                            <div class="o_it_kpi_label">Contrats à échéance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="o_it_kpi o_it_kpi_red">
+                            <div class="o_it_kpi_value" t-esc="formatNumber(state.data.kpis.warranty_expiring)"/>
+                            <div class="o_it_kpi_label">Garanties à échéance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Graphique (SVG pur) ===== -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-7">
+                        <div class="o_it_card">
+                            <h5 class="mb-3">Répartition des équipements par état</h5>
+                            <div class="o_it_chart">
+                                <svg width="100%" height="220" viewBox="0 0 520 220"
+                                     preserveAspectRatio="xMidYMid meet">
+                                    <line x1="40" y1="180" x2="510" y2="180"
+                                          stroke="#ced4da" stroke-width="1"/>
+                                    <t t-foreach="chartBars" t-as="bar" t-key="bar_index">
+                                        <rect t-att-x="60 + bar_index * 110"
+                                              t-att-y="180 - bar.height"
+                                              width="70"
+                                              t-att-height="bar.height"
+                                              t-att-fill="bar.color"
+                                              rx="4"/>
+                                        <text t-att-x="60 + bar_index * 110 + 35"
+                                              t-att-y="180 - bar.height - 8"
+                                              text-anchor="middle"
+                                              font-size="14" font-weight="bold"
+                                              t-esc="bar.value"/>
+                                        <text t-att-x="60 + bar_index * 110 + 35"
+                                              y="198" text-anchor="middle"
+                                              font-size="11" fill="#6c757d"
+                                              t-esc="bar.label"/>
+                                    </t>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="o_it_card">
+                            <h5 class="mb-3">Répartition par catégorie</h5>
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr t-foreach="state.data.by_category" t-as="cat" t-key="cat_index">
+                                        <td t-esc="cat.label"/>
+                                        <td class="text-end">
+                                            <span class="badge text-bg-primary" t-esc="cat.value"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-muted small mb-0">
+                                Seuil d'alerte : <t t-esc="state.data.kpis.alert_delay"/> jours
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

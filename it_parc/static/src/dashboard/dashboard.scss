@@ -1,0 +1,57 @@
+.o_it_parc_dashboard {
+    background-color: #f4f6f9;
+    min-height: 100%;
+
+    .o_it_kpi {
+        border-radius: 10px;
+        padding: 18px 20px;
+        color: #fff;
+        height: 100%;
+        cursor: pointer;
+        transition: transform .12s ease, box-shadow .12s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+        }
+
+        .o_it_kpi_value {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+
+            small {
+                font-size: 14px;
+                font-weight: 500;
+                opacity: .85;
+            }
+        }
+
+        .o_it_kpi_label {
+            font-size: 13px;
+            opacity: .9;
+            margin-top: 4px;
+        }
+    }
+
+    .o_it_kpi_blue   { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .o_it_kpi_green  { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .o_it_kpi_orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .o_it_kpi_purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .o_it_kpi_dark   { background: linear-gradient(135deg, #334155, #1e293b); }
+    .o_it_kpi_red    { background: linear-gradient(135deg, #dc2626, #991b1b); }
+
+    .o_it_card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+        height: 100%;
+    }
+
+    .o_it_chart {
+        width: 100%;
+        overflow-x: auto;
+    }
+}

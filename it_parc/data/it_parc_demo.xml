@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ============ Catégories ============ -->
+        <record id="cat_laptop" model="it.equipment.category">
+            <field name="name">Ordinateur portable</field>
+            <field name="code">LAP</field>
+        </record>
+        <record id="cat_desktop" model="it.equipment.category">
+            <field name="name">Poste fixe</field>
+            <field name="code">PC</field>
+        </record>
+        <record id="cat_server" model="it.equipment.category">
+            <field name="name">Serveur</field>
+            <field name="code">SRV</field>
+        </record>
+        <record id="cat_printer" model="it.equipment.category">
+            <field name="name">Imprimante</field>
+            <field name="code">IMP</field>
+        </record>
+        <record id="cat_network" model="it.equipment.category">
+            <field name="name">Équipement réseau</field>
+            <field name="code">NET</field>
+        </record>
+        <record id="cat_phone" model="it.equipment.category">
+            <field name="name">Téléphone IP</field>
+            <field name="code">TEL</field>
+        </record>
+
+        <!-- ============ Départements ============ -->
+        <record id="dept_dsi" model="hr.department">
+            <field name="name">Direction des Systèmes d'Information</field>
+        </record>
+        <record id="dept_compta" model="hr.department">
+            <field name="name">Comptabilité</field>
+        </record>
+        <record id="dept_commercial" model="hr.department">
+            <field name="name">Commercial</field>
+        </record>
+
+        <!-- ============ Employés ============ -->
+        <record id="emp_koffi" model="hr.employee">
+            <field name="name">Koffi N'Guessan</field>
+            <field name="department_id" ref="dept_dsi"/>
+        </record>
+        <record id="emp_adjoua" model="hr.employee">
+            <field name="name">Adjoua Kouamé</field>
+            <field name="department_id" ref="dept_compta"/>
+        </record>
+        <record id="emp_yao" model="hr.employee">
+            <field name="name">Yao Brou</field>
+            <field name="department_id" ref="dept_commercial"/>
+        </record>
+        <record id="emp_aminata" model="hr.employee">
+            <field name="name">Aminata Touré</field>
+            <field name="department_id" ref="dept_dsi"/>
+        </record>
+        <record id="emp_serge" model="hr.employee">
+            <field name="name">Serge Gbagbo</field>
+            <field name="department_id" ref="dept_commercial"/>
+        </record>
+
+        <!-- ============ Fournisseurs ============ -->
+        <record id="supplier_dell" model="res.partner">
+            <field name="name">Dell Côte d'Ivoire</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+        </record>
+        <record id="supplier_hp" model="res.partner">
+            <field name="name">HP Distribution Abidjan</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+        </record>
+
+        <!-- ============ Équipements (10) ============ -->
+        <record id="eq_01" model="it.equipment">
+            <field name="name">Latitude 5540 - Direction DSI</field>
+            <field name="category_id" ref="cat_laptop"/>
+            <field name="serial_number">SN-DELL-5540-001</field>
+            <field name="brand">Dell</field>
+            <field name="model_name">Latitude 5540</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_koffi"/>
+            <field name="department_id" ref="dept_dsi"/>
+            <field name="supplier_id" ref="supplier_dell"/>
+            <field name="purchase_value">850000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=400)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="specs">Intel Core i7, 16 Go RAM, SSD 512 Go, Windows 11 Pro</field>
+        </record>
+
+        <record id="eq_02" model="it.equipment">
+            <field name="name">OptiPlex 7010 - Comptabilité</field>
+            <field name="category_id" ref="cat_desktop"/>
+            <field name="serial_number">SN-DELL-7010-002</field>
+            <field name="brand">Dell</field>
+            <field name="model_name">OptiPlex 7010</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_adjoua"/>
+            <field name="department_id" ref="dept_compta"/>
+            <field name="supplier_id" ref="supplier_dell"/>
+            <field name="purchase_value">520000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=600)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="specs">Intel Core i5, 8 Go RAM, SSD 256 Go, Windows 11 Pro</field>
+        </record>
+
+        <record id="eq_03" model="it.equipment">
+            <field name="name">PowerEdge R750 - Serveur principal</field>
+            <field name="category_id" ref="cat_server"/>
+            <field name="serial_number">SN-DELL-R750-003</field>
+            <field name="brand">Dell</field>
+            <field name="model_name">PowerEdge R750</field>
+            <field name="site">abidjan_2</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_aminata"/>
+            <field name="department_id" ref="dept_dsi"/>
+            <field name="supplier_id" ref="supplier_dell"/>
+            <field name="purchase_value">4500000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=200)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=500)).strftime('%Y-%m-%d')"/>
+            <field name="specs">2x Xeon Silver, 128 Go RAM, 4 To SSD RAID, Ubuntu Server 22.04</field>
+            <field name="preventive_enabled" eval="True"/>
+            <field name="preventive_interval">3</field>
+            <field name="preventive_interval_unit">months</field>
+            <field name="last_preventive_date" eval="(datetime.today() - timedelta(days=120)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_04" model="it.equipment">
+            <field name="name">LaserJet Pro M404 - Commercial</field>
+            <field name="category_id" ref="cat_printer"/>
+            <field name="serial_number">SN-HP-M404-004</field>
+            <field name="brand">HP</field>
+            <field name="model_name">LaserJet Pro M404dn</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">maintenance</field>
+            <field name="employee_id" ref="emp_yao"/>
+            <field name="department_id" ref="dept_commercial"/>
+            <field name="supplier_id" ref="supplier_hp"/>
+            <field name="purchase_value">180000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=300)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=65)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_05" model="it.equipment">
+            <field name="name">EliteBook 840 - Commercial</field>
+            <field name="category_id" ref="cat_laptop"/>
+            <field name="serial_number">SN-HP-840-005</field>
+            <field name="brand">HP</field>
+            <field name="model_name">EliteBook 840 G9</field>
+            <field name="site">bouake</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_serge"/>
+            <field name="department_id" ref="dept_commercial"/>
+            <field name="supplier_id" ref="supplier_hp"/>
+            <field name="purchase_value">720000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=150)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=580)).strftime('%Y-%m-%d')"/>
+            <field name="specs">Intel Core i7, 16 Go RAM, SSD 512 Go, Windows 11 Pro</field>
+        </record>
+
+        <record id="eq_06" model="it.equipment">
+            <field name="name">Switch Catalyst 2960 - Réseau site 2</field>
+            <field name="category_id" ref="cat_network"/>
+            <field name="serial_number">SN-CISCO-2960-006</field>
+            <field name="brand">Cisco</field>
+            <field name="model_name">Catalyst 2960-X</field>
+            <field name="site">abidjan_2</field>
+            <field name="state">draft</field>
+            <field name="purchase_value">650000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=90)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=700)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_07" model="it.equipment">
+            <field name="name">Téléphone IP 8841 - Accueil</field>
+            <field name="category_id" ref="cat_phone"/>
+            <field name="serial_number">SN-CISCO-8841-007</field>
+            <field name="brand">Cisco</field>
+            <field name="model_name">IP Phone 8841</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_adjoua"/>
+            <field name="department_id" ref="dept_compta"/>
+            <field name="purchase_value">95000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=250)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_08" model="it.equipment">
+            <field name="name">OptiPlex 3000 - Poste DSI 2</field>
+            <field name="category_id" ref="cat_desktop"/>
+            <field name="serial_number">SN-DELL-3000-008</field>
+            <field name="brand">Dell</field>
+            <field name="model_name">OptiPlex 3000</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_aminata"/>
+            <field name="department_id" ref="dept_dsi"/>
+            <field name="supplier_id" ref="supplier_dell"/>
+            <field name="purchase_value">480000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=500)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=200)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_09" model="it.equipment">
+            <field name="name">LaserJet 1320 - Ancien modèle</field>
+            <field name="category_id" ref="cat_printer"/>
+            <field name="serial_number">SN-HP-1320-009</field>
+            <field name="brand">HP</field>
+            <field name="model_name">LaserJet 1320</field>
+            <field name="site">abidjan_1</field>
+            <field name="state">retired</field>
+            <field name="supplier_id" ref="supplier_hp"/>
+            <field name="purchase_value">120000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=1800)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() - timedelta(days=1000)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="eq_10" model="it.equipment">
+            <field name="name">Latitude 3540 - Antenne Bouaké</field>
+            <field name="category_id" ref="cat_laptop"/>
+            <field name="serial_number">SN-DELL-3540-010</field>
+            <field name="brand">Dell</field>
+            <field name="model_name">Latitude 3540</field>
+            <field name="site">bouake</field>
+            <field name="state">assigned</field>
+            <field name="employee_id" ref="emp_serge"/>
+            <field name="department_id" ref="dept_commercial"/>
+            <field name="supplier_id" ref="supplier_dell"/>
+            <field name="purchase_value">560000</field>
+            <field name="purchase_date" eval="(datetime.today() - timedelta(days=120)).strftime('%Y-%m-%d')"/>
+            <field name="warranty_end_date" eval="(datetime.today() + timedelta(days=620)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- ============ Contrats (3) ============ -->
+        <record id="contract_01" model="it.contract">
+            <field name="name">Maintenance serveurs Dell 2026</field>
+            <field name="partner_id" ref="supplier_dell"/>
+            <field name="contract_type">maintenance</field>
+            <field name="date_start" eval="(datetime.today() - timedelta(days=180)).strftime('%Y-%m-%d')"/>
+            <field name="date_end" eval="(datetime.today() + timedelta(days=185)).strftime('%Y-%m-%d')"/>
+            <field name="amount">1200000</field>
+            <field name="equipment_ids" eval="[(6, 0, [ref('eq_03'), ref('eq_01'), ref('eq_08')])]"/>
+        </record>
+
+        <record id="contract_02" model="it.contract">
+            <field name="name">Support imprimantes HP</field>
+            <field name="partner_id" ref="supplier_hp"/>
+            <field name="contract_type">maintenance</field>
+            <field name="date_start" eval="(datetime.today() - timedelta(days=330)).strftime('%Y-%m-%d')"/>
+            <field name="date_end" eval="(datetime.today() + timedelta(days=25)).strftime('%Y-%m-%d')"/>
+            <field name="amount">350000</field>
+            <field name="equipment_ids" eval="[(6, 0, [ref('eq_04')])]"/>
+        </record>
+
+        <record id="contract_03" model="it.contract">
+            <field name="name">Licence antivirus parc complet</field>
+            <field name="partner_id" ref="supplier_dell"/>
+            <field name="contract_type">license</field>
+            <field name="date_start" eval="(datetime.today() - timedelta(days=400)).strftime('%Y-%m-%d')"/>
+            <field name="date_end" eval="(datetime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="amount">480000</field>
+            <field name="equipment_ids" eval="[(6, 0, [ref('eq_01'), ref('eq_02'), ref('eq_05'), ref('eq_10')])]"/>
+        </record>
+
+        <!-- ============ Interventions (5) ============ -->
+        <record id="intervention_01" model="it.intervention">
+            <field name="equipment_id" ref="eq_04"/>
+            <field name="intervention_type">corrective</field>
+            <field name="technician_id" ref="base.user_admin"/>
+            <field name="date_start" eval="(datetime.now() - timedelta(days=3, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">in_progress</field>
+            <field name="cost">45000</field>
+            <field name="report">&lt;p&gt;Remplacement du tambour, bourrage papier récurrent.&lt;/p&gt;</field>
+        </record>
+
+        <record id="intervention_02" model="it.intervention">
+            <field name="equipment_id" ref="eq_02"/>
+            <field name="intervention_type">corrective</field>
+            <field name="technician_id" ref="base.user_admin"/>
+            <field name="date_start" eval="(datetime.now() - timedelta(days=20, hours=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="date_end" eval="(datetime.now() - timedelta(days=20, hours=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">done</field>
+            <field name="cost">30000</field>
+            <field name="report">&lt;p&gt;Remplacement disque SSD défectueux.&lt;/p&gt;</field>
+        </record>
+
+        <record id="intervention_03" model="it.intervention">
+            <field name="equipment_id" ref="eq_03"/>
+            <field name="intervention_type">preventive</field>
+            <field name="technician_id" ref="base.user_admin"/>
+            <field name="date_start" eval="(datetime.now() - timedelta(days=40, hours=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="date_end" eval="(datetime.now() - timedelta(days=40, hours=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">done</field>
+            <field name="cost">75000</field>
+            <field name="report">&lt;p&gt;Mise à jour firmware et nettoyage ventilation.&lt;/p&gt;</field>
+        </record>
+
+        <record id="intervention_04" model="it.intervention">
+            <field name="equipment_id" ref="eq_01"/>
+            <field name="intervention_type">corrective</field>
+            <field name="technician_id" ref="base.user_admin"/>
+            <field name="date_start" eval="(datetime.now() - timedelta(days=60, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="date_end" eval="(datetime.now() - timedelta(days=60)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">done</field>
+            <field name="cost">25000</field>
+            <field name="report">&lt;p&gt;Remplacement batterie.&lt;/p&gt;</field>
+        </record>
+
+        <record id="intervention_05" model="it.intervention">
+            <field name="equipment_id" ref="eq_03"/>
+            <field name="intervention_type">preventive</field>
+            <field name="technician_id" ref="base.user_admin"/>
+            <field name="date_start" eval="(datetime.now() + timedelta(days=5, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">planned</field>
+            <field name="cost">0</field>
+            <field name="report">&lt;p&gt;Maintenance préventive planifiée — vérification RAID.&lt;/p&gt;</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_alert_scan_wizard_form" model="ir.ui.view">
+        <field name="name">it.alert.scan.wizard.form</field>
+        <field name="model">it.alert.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Scan des alertes">
+                <p>
+                    Cette opération analyse les garanties et les contrats afin de
+                    générer des alertes pour ceux arrivant à échéance dans le
+                    délai indiqué ci-dessous.
+                </p>
+                <group>
+                    <field name="delay_days"/>
+                    <field name="result_message" readonly="1"
+                           invisible="not result_message"/>
+                </group>
+                <footer>
+                    <button name="action_scan" type="object" string="Lancer le scan"
+                            class="oe_highlight"/>
+                    <button string="Fermer" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_alert_scan_wizard" model="ir.actions.act_window">
+        <field name="name">Scanner les alertes</field>
+        <field name="res_model">it.alert.scan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_it_equipment_tech,it.equipment technician,model_it_equipment,group_it_technician,1,0,0,0
+access_it_equipment_manager,it.equipment manager,model_it_equipment,group_it_manager,1,1,1,1
+access_it_equipment_category_tech,it.equipment.category technician,model_it_equipment_category,group_it_technician,1,0,0,0
+access_it_equipment_category_manager,it.equipment.category manager,model_it_equipment_category,group_it_manager,1,1,1,1
+access_it_assignment_tech,it.assignment technician,model_it_assignment,group_it_technician,1,0,0,0
+access_it_assignment_manager,it.assignment manager,model_it_assignment,group_it_manager,1,1,1,1
+access_it_intervention_tech,it.intervention technician,model_it_intervention,group_it_technician,1,1,1,1
+access_it_intervention_manager,it.intervention manager,model_it_intervention,group_it_manager,1,1,1,1
+access_it_contract_tech,it.contract technician,model_it_contract,group_it_technician,1,0,0,0
+access_it_contract_manager,it.contract manager,model_it_contract,group_it_manager,1,1,1,1
+access_it_alerte_tech,it.alerte technician,model_it_alerte,group_it_technician,1,1,0,0
+access_it_alerte_manager,it.alerte manager,model_it_alerte,group_it_manager,1,1,1,1
+access_it_reassign_wizard_manager,it.reassign.wizard manager,model_it_reassign_wizard,group_it_manager,1,1,1,1
+access_it_contract_renew_wizard_manager,it.contract.renew.wizard manager,model_it_contract_renew_wizard,group_it_manager,1,1,1,1
+access_it_alert_scan_wizard_manager,it.alert.scan.wizard manager,model_it_alert_scan_wizard,group_it_manager,1,1,1,1
+access_it_import_wizard_manager,it.import.wizard manager,model_it_import_wizard,group_it_manager,1,1,1,1
+access_it_maintenance_report_wizard_tech,it.maintenance.report.wizard tech,model_it_maintenance_report_wizard,group_it_technician,1,1,1,1
+access_it_maintenance_report_wizard_manager,it.maintenance.report.wizard manager,model_it_maintenance_report_wizard,group_it_manager,1,1,1,1

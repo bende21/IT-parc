@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu racine -->
+    <menuitem id="menu_it_parc_root" name="Parc Informatique"
+              web_icon="it_parc,static/description/icon.png"
+              groups="group_it_technician" sequence="50"/>
+
+    <!-- Tableau de bord -->
+    <menuitem id="menu_it_dashboard" name="Tableau de bord"
+              parent="menu_it_parc_root" action="action_it_dashboard"
+              sequence="5"/>
+
+    <!-- Équipements -->
+    <menuitem id="menu_it_equipment_root" name="Équipements"
+              parent="menu_it_parc_root" sequence="10"/>
+    <menuitem id="menu_it_equipment" name="Tous les équipements"
+              parent="menu_it_equipment_root" action="action_it_equipment"
+              sequence="10"/>
+    <menuitem id="menu_it_assignment" name="Affectations"
+              parent="menu_it_equipment_root" action="action_it_assignment"
+              sequence="20" groups="group_it_manager"/>
+
+    <!-- Maintenance -->
+    <menuitem id="menu_it_intervention" name="Interventions"
+              parent="menu_it_parc_root" action="action_it_intervention"
+              sequence="20"/>
+
+    <!-- Contrats &amp; alertes -->
+    <menuitem id="menu_it_contract" name="Contrats fournisseurs"
+              parent="menu_it_parc_root" action="action_it_contract"
+              sequence="30" groups="group_it_manager"/>
+    <menuitem id="menu_it_alerte" name="Alertes"
+              parent="menu_it_parc_root" action="action_it_alerte"
+              sequence="40"/>
+
+    <!-- Rapports / exports -->
+    <menuitem id="menu_it_reports" name="Rapports &amp; Exports"
+              parent="menu_it_parc_root" sequence="50"
+              groups="group_it_manager"/>
+    <menuitem id="menu_it_export_inventory" name="Excel : inventaire complet"
+              parent="menu_it_reports" action="action_export_inventory_xlsx"
+              sequence="10"/>
+    <menuitem id="menu_it_export_maintenance" name="Excel : coûts de maintenance"
+              parent="menu_it_reports" action="action_export_maintenance_xlsx"
+              sequence="20"/>
+    <menuitem id="menu_it_export_contracts" name="Excel : contrats expirant (60j)"
+              parent="menu_it_reports" action="action_export_contracts_xlsx"
+              sequence="30"/>
+    <menuitem id="menu_it_maintenance_report" name="PDF : maintenances par période"
+              parent="menu_it_reports" action="action_it_maintenance_report_wizard"
+              sequence="40"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_it_config" name="Configuration"
+              parent="menu_it_parc_root" sequence="90"
+              groups="group_it_manager"/>
+    <menuitem id="menu_it_category" name="Catégories"
+              parent="menu_it_config" action="action_it_category"
+              sequence="10"/>
+    <menuitem id="menu_it_import" name="Import CSV"
+              parent="menu_it_config" action="action_it_import_wizard"
+              sequence="20"/>
+    <menuitem id="menu_it_alert_scan" name="Scanner les alertes"
+              parent="menu_it_config" action="action_it_alert_scan_wizard"
+              sequence="30"/>
+
+</odoo>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_it_equipment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Fiche d'équipement</h2>
+                        <h3 t-field="doc.name"/>
+                        <p><strong>Référence : </strong><span t-field="doc.code"/></p>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4>Identification</h4>
+                                <table class="table table-sm table-borderless">
+                                    <tr><td><strong>Catégorie</strong></td><td><span t-field="doc.category_id"/></td></tr>
+                                    <tr><td><strong>N° de série</strong></td><td><span t-field="doc.serial_number"/></td></tr>
+                                    <tr><td><strong>Marque</strong></td><td><span t-field="doc.brand"/></td></tr>
+                                    <tr><td><strong>Modèle</strong></td><td><span t-field="doc.model_name"/></td></tr>
+                                    <tr><td><strong>Localisation</strong></td><td><span t-field="doc.site"/></td></tr>
+                                    <tr><td><strong>État</strong></td><td><span t-field="doc.state"/></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h4>Affectation &amp; garantie</h4>
+                                <table class="table table-sm table-borderless">
+                                    <tr><td><strong>Employé</strong></td><td><span t-field="doc.employee_id"/></td></tr>
+                                    <tr><td><strong>Département</strong></td><td><span t-field="doc.department_id"/></td></tr>
+                                    <tr><td><strong>Date d'achat</strong></td><td><span t-field="doc.purchase_date"/></td></tr>
+                                    <tr><td><strong>Valeur d'achat</strong></td>
+                                        <td><span t-field="doc.purchase_value"
+                                                  t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td></tr>
+                                    <tr><td><strong>Fin de garantie</strong></td><td><span t-field="doc.warranty_end_date"/></td></tr>
+                                    <tr><td><strong>Coût maintenance</strong></td>
+                                        <td><span t-field="doc.maintenance_cost_total"
+                                                  t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div t-if="doc.specs" class="mt-3">
+                            <h4>Caractéristiques techniques</h4>
+                            <p t-field="doc.specs"/>
+                        </div>
+
+                        <div class="mt-4" t-if="doc.intervention_ids">
+                            <h4>Historique des interventions</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Référence</th><th>Type</th><th>Technicien</th>
+                                        <th>Début</th><th>Durée (h)</th><th class="text-end">Coût</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.intervention_ids" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.intervention_type"/></td>
+                                        <td><span t-field="line.technician_id"/></td>
+                                        <td><span t-field="line.date_start"/></td>
+                                        <td><span t-esc="round(line.duration, 2)"/></td>
+                                        <td class="text-end">
+                                            <span t-field="line.cost"
+                                                  t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

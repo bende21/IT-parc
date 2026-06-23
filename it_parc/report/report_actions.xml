@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ RAPPORTS PDF (QWeb) ============ -->
+
+    <!-- 1. Fiche individuelle d'équipement -->
+    <record id="action_report_it_equipment" model="ir.actions.report">
+        <field name="name">Fiche d'équipement</field>
+        <field name="model">it.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">it_parc.report_it_equipment</field>
+        <field name="report_file">it_parc.report_it_equipment</field>
+        <field name="binding_model_id" ref="model_it_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- 2. Rapport d'inventaire complet -->
+    <record id="action_report_it_inventory" model="ir.actions.report">
+        <field name="name">Rapport d'inventaire</field>
+        <field name="model">it.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">it_parc.report_it_inventory</field>
+        <field name="report_file">it_parc.report_it_inventory</field>
+        <field name="binding_model_id" ref="model_it_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- 3. Historique des maintenances par période -->
+    <record id="action_report_it_maintenance" model="ir.actions.report">
+        <field name="name">Historique des maintenances</field>
+        <field name="model">it.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">it_parc.report_it_maintenance</field>
+        <field name="report_file">it_parc.report_it_maintenance</field>
+        <field name="binding_model_id" ref="model_it_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- ============ EXPORTS EXCEL (xlsxwriter) ============ -->
+
+    <record id="action_export_inventory_xlsx" model="ir.actions.server">
+        <field name="name">Export Excel : inventaire complet</field>
+        <field name="model_id" ref="model_it_excel_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_export_inventory()</field>
+    </record>
+
+    <record id="action_export_maintenance_xlsx" model="ir.actions.server">
+        <field name="name">Export Excel : coûts de maintenance</field>
+        <field name="model_id" ref="model_it_excel_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_export_maintenance_costs()</field>
+    </record>
+
+    <record id="action_export_contracts_xlsx" model="ir.actions.server">
+        <field name="name">Export Excel : contrats expirant (60j)</field>
+        <field name="model_id" ref="model_it_excel_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_export_expiring_contracts()</field>
+    </record>
+
+</odoo>

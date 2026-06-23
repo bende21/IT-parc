@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_import_wizard_form" model="ir.ui.view">
+        <field name="name">it.import.wizard.form</field>
+        <field name="model">it.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import CSV des équipements">
+                <field name="state" invisible="1"/>
+                <div invisible="state != 'draft'">
+                    <p>
+                        Importez un inventaire au format CSV. Colonnes reconnues :
+                        <b>name</b> (obligatoire), <b>serial_number</b>, <b>category</b>,
+                        <b>brand</b>, <b>model_name</b>, <b>purchase_value</b>,
+                        <b>warranty_end_date</b> (AAAA-MM-JJ).
+                        Les doublons sont détectés par numéro de série.
+                    </p>
+                    <group>
+                        <field name="filename" invisible="1"/>
+                        <field name="csv_file" filename="filename"
+                               widget="binary"/>
+                        <field name="delimiter"/>
+                    </group>
+                </div>
+                <div invisible="state != 'done'">
+                    <group>
+                        <group>
+                            <field name="created_count"/>
+                            <field name="skipped_count"/>
+                            <field name="error_count"/>
+                        </group>
+                    </group>
+                    <field name="report" widget="html" readonly="1"/>
+                </div>
+                <footer>
+                    <button name="action_import" type="object" string="Importer"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button string="Fermer" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_import_wizard" model="ir.actions.act_window">
+        <field name="name">Importer des équipements (CSV)</field>
+        <field name="res_model">it.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

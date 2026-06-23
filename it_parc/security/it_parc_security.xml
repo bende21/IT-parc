@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Catégorie d'application -->
+        <record id="module_category_it_parc" model="ir.module.category">
+            <field name="name">Parc informatique</field>
+            <field name="description">Gestion du parc informatique interne</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Groupe : IT Technicien -->
+        <record id="group_it_technician" model="res.groups">
+            <field name="name">IT Technicien</field>
+            <field name="category_id" ref="module_category_it_parc"/>
+            <field name="comment">Lecture du parc et création / suivi des interventions de maintenance.</field>
+        </record>
+
+        <!-- Groupe : IT Manager (hérite du technicien) -->
+        <record id="group_it_manager" model="res.groups">
+            <field name="name">IT Manager</field>
+            <field name="category_id" ref="module_category_it_parc"/>
+            <field name="implied_ids" eval="[(4, ref('group_it_technician'))]"/>
+            <field name="comment">Accès complet : équipements, affectations, contrats, alertes, imports et configuration.</field>
+        </record>
+
+        <!-- Le manager est aussi gestionnaire d'alertes / config -->
+        <record id="base.user_admin" model="res.users">
+            <field name="groups_id" eval="[(4, ref('group_it_manager'))]"/>
+        </record>
+
+    </data>
+
+    <data noupdate="1">
+        <!-- Technicien : interventions en lecture/écriture seulement sur
+             celles dont il est le technicien ou non assignées -->
+        <record id="rule_intervention_technician" model="ir.rule">
+            <field name="name">Interventions : technicien propriétaire</field>
+            <field name="model_id" ref="model_it_intervention"/>
+            <field name="domain_force">['|', ('technician_id', '=', user.id), ('technician_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_it_technician'))]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Manager : tout voir -->
+        <record id="rule_intervention_manager" model="ir.rule">
+            <field name="name">Interventions : accès manager</field>
+            <field name="model_id" ref="model_it_intervention"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_it_manager'))]"/>
+        </record>
+
+    </data>
+</odoo>

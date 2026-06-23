@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_maintenance_report_wizard_form" model="ir.ui.view">
+        <field name="name">it.maintenance.report.wizard.form</field>
+        <field name="model">it.maintenance.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Historique des maintenances par période">
+                <p>
+                    Sélectionnez une période (et éventuellement un département
+                    ou une catégorie) pour générer le rapport PDF des
+                    interventions avec coût total.
+                </p>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="department_id"/>
+                        <field name="category_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print" type="object"
+                            string="Générer le PDF" class="oe_highlight"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_maintenance_report_wizard" model="ir.actions.act_window">
+        <field name="name">Historique des maintenances (par période)</field>
+        <field name="res_model">it.maintenance.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

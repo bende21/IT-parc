@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_it_maintenance">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Historique des maintenances</h2>
+                    <p class="text-center text-muted" t-if="date_from or date_to">
+                        Période :
+                        <span t-esc="date_from" t-options="{'widget': 'date'}" t-if="date_from"/>
+                        <t t-if="date_from and date_to"> au </t>
+                        <span t-esc="date_to" t-options="{'widget': 'date'}" t-if="date_to"/>
+                    </p>
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-set="lines" t-value="lines_map.get(doc.id)"/>
+                        <div class="mt-4">
+                            <h4>
+                                <span t-field="doc.name"/>
+                                <small class="text-muted"> (<span t-field="doc.code"/>)</small>
+                            </h4>
+                            <t t-if="lines">
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Référence</th><th>Type</th><th>Technicien</th>
+                                            <th>Début</th><th>Fin</th><th>Durée (h)</th>
+                                            <th class="text-end">Coût</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="lines" t-as="line">
+                                            <td><span t-field="line.name"/></td>
+                                            <td><span t-field="line.intervention_type"/></td>
+                                            <td><span t-field="line.technician_id"/></td>
+                                            <td><span t-field="line.date_start"/></td>
+                                            <td><span t-field="line.date_end"/></td>
+                                            <td><span t-esc="round(line.duration, 2)"/></td>
+                                            <td class="text-end">
+                                                <span t-field="line.cost"
+                                                      t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="6" class="text-end"><strong>Coût total</strong></td>
+                                            <td class="text-end">
+                                                <strong>
+                                                    <span t-esc="total_map.get(doc.id, 0.0)"
+                                                          t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+                            <p t-else="" class="text-muted">Aucune intervention sur la période.</p>
+                        </div>
+                    </t>
+                    <div class="mt-4 text-end" t-if="len(docs) &gt; 1">
+                        <h4>
+                            Coût total général :
+                            <span t-esc="grand_total"
+                                  t-options="{'widget': 'monetary', 'display_currency': docs[:1].currency_id}"/>
+                        </h4>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
